@@ -3,13 +3,15 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     "@pinia/nuxt",
-    "@nuxtjs/tailwindcss",
+    "@vercel/analytics/nuxt",
     "@nuxtjs/color-mode",
     "nuxt-headlessui",
-    "nuxt-vercel-analytics",
     "@vite-pwa/nuxt",
     "@nuxtjs/sitemap",
   ],
+  postcss: {
+    plugins: { tailwindcss: {} },
+  },
   pwa: {
     manifest: {
       name: "String Theory",
@@ -47,7 +49,7 @@ export default defineNuxtConfig({
       start_url: "/",
       categories: ["education", "music", "utilities"],
     },
-    workbox: {
+    generateSW: {
       navigateFallback: "/",
     },
     devOptions: {
@@ -74,6 +76,7 @@ export default defineNuxtConfig({
     {
       path: "~/components", // will get any components nested in let's say /components/test too
       pathPrefix: false,
+      extensions: ["vue"],
     },
   ],
   build: {

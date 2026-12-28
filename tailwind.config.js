@@ -2,6 +2,7 @@ import tailwindTypography from '@tailwindcss/typography'
 import daisyui from "daisyui";
 
 module.exports = {
+  content: ["./app.vue", "./{components,pages,composables,stores,utils}/**/*.{vue,js,ts}"],
   theme: {
     extend: {},
   },

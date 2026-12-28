@@ -1,0 +1,8 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+
+overrides:
+  'minimatch@>=7 <11.0.8': ^11.0.8
+  'postcss-selector-parser@>=4 <6.1.6': ^6.1.6
+  'tar@<8.0.2': ^8.0.2

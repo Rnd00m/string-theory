@@ -1,6 +1,7 @@
 {
   "name": "nuxt-app",
   "private": true,
+  "packageManager": "pnpm@12.30.1",
   "type": "module",
   "scripts": {
     "build": "nuxt build",
@@ -11,30 +12,30 @@
   },
   "dependencies": {
     "@chordbook/tuner": "^0.0.3",
-    "@headlessui/vue": "^1.7.16",
+    "@headlessui/vue": "^1.7.23",
     "@jamescoyle/vue-icon": "^0.1.2",
-    "@mdi/js": "^7.2.96",
-    "@nuxtjs/color-mode": "^3.2.0",
-    "@nuxtjs/sitemap": "^5.1.4",
-    "@nuxtjs/tailwindcss": "^6.11.4",
-    "@pinia/nuxt": "^0.5.1",
-    "@tailwindcss/typography": "^0.5.2",
-    "@tonaljs/tonal": "^4.6.5",
-    "@vercel/speed-insights": "^1.0.10",
-    "@vueuse/core": "^10.9.0",
-    "daisyui": "^4",
-    "echarts": "^5.4.2",
-    "nuxt": "^3.11.1",
-    "nuxt-headlessui": "^1.1.5",
-    "nuxt-vercel-analytics": "^1.0.0",
-    "pinia": "^2.1.7",
-    "tone": "^14.7.77",
-    "vue": "^3.4.21",
-    "vue-echarts": "^6.6.0",
-    "vue-router": "^4.3.0"
+    "@mdi/js": "^7.4.47",
+    "@nuxtjs/color-mode": "^4.2.0",
+    "@nuxtjs/sitemap": "^9.4.1",
+    "@pinia/nuxt": "^1.0.4",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tonaljs/tonal": "^4.10.0",
+    "@vercel/speed-insights": "^2.1.1",
+    "@vueuse/core": "^15.1.0",
+    "daisyui": "^4.12.24",
+    "echarts": "^6.1.0",
+    "nuxt": "^4.7.1",
+    "nuxt-headlessui": "^1.2.3",
+    "@vercel/analytics": "^2.0.1",
+    "pinia": "^4.1.1",
+    "tone": "^15.1.22",
+    "vue": "^3.5.48",
+    "vue-echarts": "^8.4.0",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
-    "@vite-pwa/nuxt": "^0.6.0",
-    "sass": "^1.74.1"
+    "@vite-pwa/nuxt": "^2.0.5",
+    "sass": "^1.109.0",
+    "tailwindcss": "^3.4.19"
   }
 }
