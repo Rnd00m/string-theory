@@ -11,21 +11,17 @@
 <script setup lang="ts">
 import type {Note} from '@chordbook/tuner'
 import {createTuner} from '@chordbook/tuner'
-import type {Ref} from "vue";
 import TunerDisplay from "~/components/modules/tuner/components/TunerDisplay.vue";
 
-let resetInterval: Interval;
+const emit = defineEmits(["unavailable"]);
+let resetTimer: ReturnType<typeof setTimeout>;
 
 /**
  * This interval is used to reset the found note after a certain amount of time.
  */
 function updateOrResetInterval() {
-  if (resetInterval) {
-    clearInterval(resetInterval);
-    resetInterval = null;
-  }
-
-  resetInterval = setInterval(() => {
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(() => {
     foundNote.value = null;
   }, 2500);
 }
@@ -69,23 +65,29 @@ const tuner = createTuner({
   smoothingTimeConstant: 0.8
 })
 
-const visualizer = ref() as Ref<HTMLCanvasElement>;
-const foundNote = ref(null) as Ref<Note | null>;
+const foundNote = ref<Note | null>(null);
+let disposed = false;
+let started = false;
 
-const bufferLength = tuner.analyser.frequencyBinCount;
-const dataArray = new Uint8Array(bufferLength);
-// Just get the low end of the spectrum
-const displayLength = Math.sqrt(bufferLength) * 2;
+onMounted(async () => {
+  try {
+    await tuner.context.resume();
+    if (disposed) return;
+    await tuner.start();
+    started = true;
+    // Permission may have been granted after navigating away.
+    if (disposed) await tuner.stop();
+  } catch {
+    if (!disposed) emit("unavailable");
+  }
+});
 
-onMounted(() => {
-  // Request access to the microphone and begin pitch detection
-  tuner.start();
-})
-
-onUnmounted(() => {
-  // Stop pitch detection and release the microphone
-  tuner.stop();
-})
+onUnmounted(async () => {
+  disposed = true;
+  clearTimeout(resetTimer);
+  if (started) await tuner.stop();
+  await tuner.context.close();
+});
 </script>
 
 <style scoped lang="scss">

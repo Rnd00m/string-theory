@@ -6,7 +6,7 @@
       :string-notes="fretboardNote"
       :string="index"
       :show-octave="props.showOctave"
-      :sampler="sampler"
+      :sample-url="props.selectedSoundSample.url"
       :is-note-selectable="props.isNoteSelectable"
       :is-sound-active="props.isSoundActive"
       v-bind="$attrs"
@@ -19,9 +19,6 @@
 import type { FretboardNote } from "@/components/modules/fretboard/types/fretboard";
 import { soundSampleList } from "@/components/modules/settings/services/SoundSampleList";
 import { SoundSample } from "@/components/modules/settings/services/classes/SoundSample";
-import { getSampler } from "@/utils/helpers/utils";
-import { computedAsync } from '@vueuse/core';
-
 interface Props {
   fretboardNotes: FretboardNote[][];
   showOctave?: boolean;
@@ -32,13 +29,6 @@ interface Props {
 const props = withDefaults(defineProps<Props>(), {
   selectedSoundSample: soundSampleList[0],
 });
-
-const sampler = computedAsync(
-  async () => {
-    return await getSampler(props.selectedSoundSample?.url);
-  },
-  null // initial state
-);
 </script>
 
 <style scoped lang="scss"></style>

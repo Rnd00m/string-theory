@@ -5,7 +5,8 @@
         <template #value>
           <button
               class="btn btn-primary btn-md gap-2"
-              @click="playExerciseNotes"
+              :aria-label="exerciseCount ? 'Replay interval' : 'Start exercise'"
+              @click="exerciseCount ? playExerciseNotes() : startExercise()"
           >
             <svg-icon type="mdi" :path="mdiPlay" size="28"/>
           </button>
@@ -46,7 +47,7 @@
       <button
         class="btn btn-block btn-outline h-full"
         @click="startExercise"
-        v-if="!isExerciseInProgress"
+        v-if="exerciseCount && !isExerciseInProgress"
       >
         <SvgIcon type="mdi" :path="mdiRestart"/>
       </button>
@@ -62,7 +63,6 @@ import {ref} from "vue";
 import {getIntervalsList} from "@/utils/helpers/intervals";
 import {getRandomNote} from "@/components/modules/fretboardExercise/services/exercise";
 import {getRandomInt, getSampler} from "@/utils/helpers/utils";
-import * as Tone from "tone";
 import {soundSampleList} from "@/components/modules/settings/services/SoundSampleList";
 import SvgIcon from "@jamescoyle/vue-icon";
 import {mdiPlay, mdiRestart} from "@mdi/js";
@@ -84,11 +84,9 @@ const foundNumber = ref<number>(0);
 const isExerciseInProgress = ref<boolean>(false);
 const exerciseCount = ref<number>(0);
 
-const sampler = getSampler(
-    soundSampleList.find(
-        (soundSample) => soundSample.name === "Acoustic Guitar Nylon"
-    )?.url
-);
+const sampleUrl = soundSampleList.find(
+  (sample) => sample.name === "Acoustic Guitar Nylon"
+)?.url;
 
 function startExercise(): void {
   rootNote.value = getRandomNote({
@@ -105,24 +103,19 @@ function startExercise(): void {
       )
   );
 
-  setTimeout(() => {
-    playExerciseNotes();
-  }, 600);
-  isExerciseInProgress.value = true; // Enable the note selection
+  playExerciseNotes();
+  isExerciseInProgress.value = true;
   exerciseCount.value += 1;
 }
 
-function playExerciseNotes(): void {
-  const now = Tone.now();
-
-  sampler.then((sampler) => {
-    sampler.triggerAttackRelease(rootNote.value.name, 2, now);
-    sampler.triggerAttackRelease(
-        noteWithIntervalApplied.value.name,
-        2,
-        now + 0.5
-    );
-  });
+async function playExerciseNotes() {
+  if (!rootNote.value || !noteWithIntervalApplied.value) return;
+  const root = rootNote.value.name;
+  const target = noteWithIntervalApplied.value.name;
+  const sampler = await getSampler(sampleUrl);
+  const now = sampler.now();
+  sampler.triggerAttackRelease(root, 2, now);
+  sampler.triggerAttackRelease(target, 2, now + 0.5);
 }
 
 function consumeAnswerButtonClicked(isCorrectlyAnswered: boolean): void {
@@ -133,10 +126,6 @@ function consumeAnswerButtonClicked(isCorrectlyAnswered: boolean): void {
     isExerciseInProgress.value = false;
   }
 }
-
-onMounted(() => {
-  startExercise();
-});
 </script>
 
 <style scoped></style>

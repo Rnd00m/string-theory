@@ -1,5 +1,4 @@
 import type { Sampler } from "tone";
-import * as Tone from "tone";
 
 /**
  * Get a random integer the minimum (inclusive) and  between maximum (exclusive)
@@ -19,17 +18,17 @@ function getRandomIntInclusive(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1) + min);
 }
 
-/**
- * Return a new Tone.Sampler from the given sampleUrl path
- * Samples paths are stored in SoundSampleList.ts
- */
-function getSampler(sampleUrl?: string): Promise<Sampler> {
-  if (!sampleUrl) {
-    sampleUrl = "/sound-samples/acoustic_guitar_steel_mp3/";
-  }
+const samplers = new Map<string, Promise<Sampler>>();
 
-  return new Promise((resolve) => {
-    const sampler: Sampler = new Tone.Sampler({
+// Call only from playback controls. Importing Tone itself creates an AudioContext.
+async function getSampler(sampleUrl = "/sound-samples/acoustic_guitar_steel_mp3/"): Promise<Sampler> {
+  const Tone = await import("tone");
+  await Tone.start();
+  const cached = samplers.get(sampleUrl);
+  if (cached) return cached;
+
+  const loading = new Promise<Sampler>((resolve, reject) => {
+    const sampler = new Tone.Sampler({
       urls: {
         A1: "A1.mp3",
         D1: "D1.mp3",
@@ -47,12 +46,17 @@ function getSampler(sampleUrl?: string): Promise<Sampler> {
         D7: "D7.mp3",
       },
       baseUrl: sampleUrl,
+      onload: () => resolve(sampler),
+      onerror: reject,
     }).toDestination();
-
-    Tone.loaded().then(() => {
-      resolve(sampler);
-    });
   });
+  samplers.set(sampleUrl, loading);
+  try {
+    return await loading;
+  } catch (error) {
+    samplers.delete(sampleUrl);
+    throw error;
+  }
 }
 
 export { getRandomInt, getRandomIntInclusive, getSampler };

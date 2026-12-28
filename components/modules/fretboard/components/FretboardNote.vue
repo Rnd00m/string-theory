@@ -23,7 +23,7 @@ import type {
 FretboardNote,
 FretboardNoteSelectedEvent,
 } from "@/components/modules/fretboard/types/fretboard";
-import * as Tone from "tone";
+import { getSampler } from "@/utils/helpers/utils";
 import { computed, ref } from "vue";
 
 interface Props {
@@ -31,7 +31,7 @@ interface Props {
   fret: number; // Fret position of the current note
   fretboardNote: FretboardNote; // Current note to display on the fret
   showOctave?: boolean;
-  sampler: Tone.Sampler;
+  sampleUrl?: string;
   isSoundActive?: boolean;
   isNoteSelectable?: boolean;
 }
@@ -88,8 +88,10 @@ function selectNote() {
   emit("note-selected", noteClassMap);
 }
 
-function playNote() {
-  props.sampler.triggerAttackRelease(props.fretboardNote.note.name, 3);
+async function playNote() {
+  const note = props.fretboardNote.note.name;
+  const sampler = await getSampler(props.sampleUrl);
+  sampler.triggerAttackRelease(note, 3);
 }
 </script>
 

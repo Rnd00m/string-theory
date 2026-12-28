@@ -8,7 +8,7 @@
         :string="props.string"
         :fretboard-note="fretboardNote"
         :show-octave="props.showOctave"
-        :sampler="sampler"
+        :sample-url="props.sampleUrl"
         :is-sound-active="props.isSoundActive"
         :is-note-selectable="props.isNoteSelectable"
         v-bind="$attrs"
@@ -19,14 +19,13 @@
 
 <script setup lang="ts">
 import type { FretboardNote } from "@/components/modules/fretboard/types/fretboard";
-import * as Tone from "tone";
 import FretboardNoteComponent from "./FretboardNote.vue";
 
 interface Props {
   stringNotes: FretboardNote[];
   string: number;
   showOctave?: boolean;
-  sampler: Tone.Sampler;
+  sampleUrl?: string;
   isNoteSelectable?: boolean;
   isSoundActive?: boolean;
 }
