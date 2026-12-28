@@ -86,7 +86,7 @@ TransitionRoot,
 } from "@headlessui/vue";
 import SvgIcon from "@jamescoyle/vue-icon";
 import { mdiCheck, mdiUnfoldMoreHorizontal } from "@mdi/js";
-import { computed, defineEmits, ref } from "vue";
+import { computed, ref } from "vue";
 
 interface Props {
   scaleList: Scale[];

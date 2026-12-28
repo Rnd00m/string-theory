@@ -1,6 +1,30 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   devtools: { enabled: true },
+  devServer: { host: "127.0.0.1" },
+  hooks: {
+    // Nuxt 4.7 still passes the legacy CSS sourcemap option to Vite.
+    "vite:extendConfig"(config) {
+      if (config.css?.devSourcemap === undefined) return;
+      config.dev ??= {};
+      if (typeof config.dev.sourcemap !== "boolean") {
+        config.dev.sourcemap ??= {};
+        config.dev.sourcemap.css ??= config.css.devSourcemap;
+      }
+      delete config.css.devSourcemap;
+    },
+  },
+  vite: {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [{ name: "zrender", test: /[\\/]zrender[\\/]/ }],
+          },
+        },
+      },
+    },
+  },
   modules: [
     "@pinia/nuxt",
     "@vercel/analytics/nuxt",

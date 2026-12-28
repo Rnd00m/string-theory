@@ -2,7 +2,12 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - node-forge@1.5.0
+
 overrides:
+  # The Nuxt integration uses Nuxt's router. Nuxt 4.7 requires Vue Router 5.
+  '@vercel/analytics@2.0.1>vue-router:peer': '^4 || ^5'
   'minimatch@>=7 <11.0.8': ^11.0.8
   'postcss-selector-parser@>=4 <6.1.6': ^6.1.6
   'tar@<8.0.2': ^8.0.2

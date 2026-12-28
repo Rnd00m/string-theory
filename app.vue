@@ -1,5 +1,5 @@
 <template>
-  <VitePwaManifest />
+  <NuxtPwaManifest />
 
   <TheHeader>
     <div class="h-full drawer drawer-end">

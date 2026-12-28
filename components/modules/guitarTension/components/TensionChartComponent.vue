@@ -1,13 +1,10 @@
 <script lang="ts">
 import { use } from "echarts/core";
 import { CanvasRenderer } from "echarts/renderers";
-import { BarChart, LinesChart } from "echarts/charts";
+import { BarChart } from "echarts/charts";
 import {
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
   GridComponent,
-  VisualMapComponent,
+  VisualMapContinuousComponent,
   DatasetComponent,
 } from "echarts/components";
 import VChart, { THEME_KEY } from "vue-echarts";
@@ -16,13 +13,9 @@ import type { StringTension } from "@/components/modules/guitarTension/services/
 
 use([
   CanvasRenderer,
-  TitleComponent,
-  TooltipComponent,
-  LegendComponent,
   GridComponent,
-  VisualMapComponent,
+  VisualMapContinuousComponent,
   BarChart,
-  LinesChart,
   DatasetComponent,
 ]);
 
@@ -51,7 +44,7 @@ export default defineComponent({
       dataset: {
         source: source,
       },
-      grid: { containLabel: true },
+      grid: { outerBoundsMode: "same" },
       xAxis: { name: "" },
       yAxis: { type: "category" },
       visualMap: {
