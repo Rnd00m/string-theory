@@ -14,7 +14,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@chordbook/tuner": "^0.0.3",
+    "pitchy": "^4.1.0",
     "@headlessui/vue": "^1.7.23",
     "@jamescoyle/vue-icon": "^0.1.2",
     "@mdi/js": "^7.4.47",

@@ -191,9 +191,6 @@ importers:
 
   .:
     dependencies:
-      '@chordbook/tuner':
-        specifier: ^0.0.3
-        version: 0.0.3
       '@headlessui/vue':
         specifier: ^1.7.23
         version: 1.7.23(vue@3.5.48)
@@ -242,6 +239,9 @@ importers:
       pinia:
         specifier: ^4.1.1
         version: 4.1.1(@vue/devtools-api@8.2.1)(vue@3.5.48)
+      pitchy:
+        specifier: ^4.1.0
+        version: 4.1.0
       tone:
         specifier: ^15.1.22
         version: 15.1.22
@@ -399,10 +399,6 @@ packages:
   '@babel/types@7.29.20':
     resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
     engines: {node: '>=6.9.0'}
-
-  '@chordbook/tuner@0.0.3':
-    resolution: {integrity: sha512-oNF9rEDUK80VRRcOM/RsOvSWf/TE6TQDnDISmdVtd8Ukh6SkrByZ6gXzC4N0CLa661PH7GZzZo04LXkWZZ7i4A==}
-    engines: {node: '>=16'}
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -3956,10 +3952,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.20
       '@babel/helper-validator-identifier': 7.29.20
-
-  '@chordbook/tuner@0.0.3':
-    dependencies:
-      pitchy: 4.1.0
 
   '@clack/core@1.6.0':
     dependencies:
